@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JGS Code Run Plus 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/html.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/css.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            background: linear-gradient(90deg, #1a1b26, #1e1e2e);
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #f92aad, #ff6ac1, #7dcfff, #7aa2f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 5px #f92aad); }
+            50% { filter: drop-shadow(0 0 15px #7aa2f7); }
+        }
+        
+        .file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #2a2a3a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .file-input-wrapper input[type="file"] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .file-input-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #f92aad, #7dcfff);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .file-input-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(90deg, #ff6ac1, #7aa2f7);
+        }
+        
+        .code-editor {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        #codeTextarea {
+            width: 100%;
+            height: 300px;
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border: none;
+            resize: vertical;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            tab-size: 2;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .animated-button {
+            padding: 12px 24px;
+            background: linear-gradient(90deg, #f92aad, #7dcfff);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .animated-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .animated-button:hover::before {
+            left: 100%;
+        }
+        
+        .animated-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(90deg, #ff6ac1, #7aa2f7);
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background-color: #2a2a3a;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f92aad, #7dcfff);
+            transition: width 3s ease;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .popup {
+            background-color: #282c34;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            height: 80%;
+            max-height: 600px;
+            overflow: auto;
+            box-shadow: 0 5px 30px rgba(249, 42, 173, 0.3);
+            position: relative;
+        }
+        
+        .popup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3a3a4a;
+        }
+        
+        .popup-title {
+            font-size: 18px;
+            color: #f92aad;
+        }
+        
+        .close-button {
+            background: none;
+            border: none;
+            color: #cdd6f4;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .output-container {
+            background-color: #1a1b26;
+            padding: 15px;
+            border-radius: 8px;
+            height: 400px;
+            overflow: auto;
+        }
+        
+        .popup-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .popup-button {
+            padding: 8px 16px;
+            background: linear-gradient(90deg, #f92aad, #7dcfff);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-button:hover {
+            background: linear-gradient(90deg, #ff6ac1, #7aa2f7);
+        }
+        
+        .highlight-container {
+            display: none;
+            background-color: #282c34;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-container pre {
+            margin: 0;
+        }
+        
+        .highlight-container code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JGS Code Run Plus 2025</h1>
+        </div>
+        
+        <div class="file-upload fade-in">
+            <div class="file-input-wrapper">
+                <button class="file-input-button">Import Code File</button>
+                <input type="file" id="fileInput" accept=".html,.css,.js,.txt">
+            </div>
+        </div>
+        
+        <div class="code-editor slide-up">
+            <textarea id="codeTextarea" placeholder="// Write or paste your code here..."></textarea>
+        </div>
+        
+        <div class="highlight-container">
+            <pre><code id="highlightedCode"></code></pre>
+        </div>
+        
+        <div class="button-group fade-in">
+            <button id="runButton" class="animated-button">Run Code</button>
+            <button id="highlightButton" class="animated-button">Highlight Syntax</button>
+        </div>
+        
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <div class="popup-header">
+                <h3 class="popup-title">Code Preview</h3>
+                <button class="close-button">&times;</button>
+            </div>
+            <div class="output-container" id="outputContainer"></div>
+            <div class="popup-buttons">
+                <button id="saveHtmlButton" class="popup-button">Save to HTML</button>
+                <button id="saveTextButton" class="popup-button">Save to Text</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('fileInput');
+            const codeTextarea = document.getElementById('codeTextarea');
+            const runButton = document.getElementById('runButton');
+            const highlightButton = document.getElementById('highlightButton');
+            const highlightedCode = document.getElementById('highlightedCode');
+            const highlightContainer = document.querySelector('.highlight-container');
+            const progressBarContainer = document.querySelector('.progress-bar-container');
+            const progressBar = document.querySelector('.progress-bar');
+            const overlay = document.getElementById('overlay');
+            const outputContainer = document.getElementById('outputContainer');
+            const closeButton = document.querySelector('.close-button');
+            const saveHtmlButton = document.getElementById('saveHtmlButton');
+            const saveTextButton = document.getElementById('saveTextButton');
+            
+            // File input change event
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    codeTextarea.value = e.target.result;
+                    highlightCode();
+                };
+                reader.readAsText(file);
+            });
+            
+            // Run code button click event
+            runButton.addEventListener('click', function() {
+                progressBarContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                // Animate progress bar
+                setTimeout(() => {
+                    progressBar.style.width = '100%';
+                }, 100);
+                
+                // Show popup after 3 seconds
+                setTimeout(() => {
+                    progressBarContainer.style.display = 'none';
+                    showPopup();
+                }, 3000);
+            });
+            
+            // Highlight code button click event
+            highlightButton.addEventListener('click', highlightCode);
+            
+            // Highlight code function
+            function highlightCode() {
+                if (!codeTextarea.value.trim()) return;
+                
+                highlightedCode.textContent = codeTextarea.value;
+                highlightContainer.style.display = 'block';
+                hljs.highlightElement(highlightedCode);
+            }
+            
+            // Show popup function
+            function showPopup() {
+                overlay.style.display = 'flex';
+                try {
+                    const codeContent = codeTextarea.value;
+                    const iframe = document.createElement('iframe');
+                    iframe.style.width = '100%';
+                    iframe.style.height = '100%';
+                    iframe.style.border = 'none';
+                    
+                    outputContainer.innerHTML = '';
+                    outputContainer.appendChild(iframe);
+                    
+                    const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+                    iframeDocument.open();
+                    iframeDocument.write(codeContent);
+                    iframeDocument.close();
+                } catch (error) {
+                    outputContainer.innerHTML = `<div style="color: red;">Error: ${error.message}</div>`;
+                }
+            }
+            
+            // Close popup when clicking on the overlay or close button
+            closeButton.addEventListener('click', function() {
+                overlay.style.display = 'none';
+            });
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Save to HTML button click event
+            saveHtmlButton.addEventListener('click', function() {
+                const codeContent = codeTextarea.value;
+                const blob = new Blob([codeContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'code.html';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            // Save to Text button click event
+            saveTextButton.addEventListener('click', function() {
+                const codeContent = codeTextarea.value;
+                const blob = new Blob([codeContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'code.txt';
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        });
+    </script>
+</body>
+</html>
